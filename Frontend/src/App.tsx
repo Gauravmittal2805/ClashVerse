@@ -5,6 +5,12 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import CodingArena from "./pages/CodingArena";
+import DebateArena from "./pages/DebateArena";
+import DebateRoom from "./pages/DebateRoom";
+import BattleRoom from "./pages/BattleRoom";
+import MultiplayerRoom from "./pages/MultiplayerRoom";
+import Profile from "./pages/Profile";
 
 const queryClient = new QueryClient();
 
@@ -16,6 +22,12 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/arena/coding" element={<CodingArena />} />
+          <Route path="/arena/debate" element={<DebateArena />} />
+          <Route path="/arena/debate/:roomId" element={<DebateRoom />} />
+          <Route path="/arena/battle/:battleId" element={<BattleRoom />} />
+          <Route path="/arena/multiplayer/:roomCode" element={<MultiplayerRoom />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
